@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会員ランク＆ポイント ミニアプリ｜画面サンプル</title>
+<style>
+:root{
+  --line:#06C755; --line-d:#05a648;
+  --ink:#1b1f23; --ink2:#5b6570; --ink3:#8b959f;
+  --bg:#eef1f4; --card:#ffffff; --bd:#dfe4e9;
+  --accent:#2563eb; --warn:#b45309;
+  --bronze:#a97142; --silver:#8e9aa4; --gold:#c99a2e; --premium:#7c5cbf; --vip:#c0392b; --regular:#9aa4ae;
+  --r:12px;
+  --fs:15px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:var(--fs); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* ===== ページ全体の枠 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+.topbar{
+  background:#fff;border-bottom:1px solid var(--bd);
+  padding:14px 0;margin-bottom:20px;position:sticky;top:0;z-index:50;
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink2);letter-spacing:0}
+.dummy-flag{
+  margin-left:auto;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;
+}
+
+.notice{
+  background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--r);
+  padding:14px 16px;margin-bottom:22px;font-size:13.5px;color:#78350f;
+}
+.notice b{color:#7c2d12}
+
+/* ===== タブ ===== */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  background:#fff;border:1px solid var(--bd);color:var(--ink2);
+  padding:9px 16px;border-radius:999px;transition:.15s;
+}
+.tabs button:hover{border-color:#b9c2cb;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabgroup-label{font-size:12px;color:var(--ink3);align-self:center;margin-right:2px;font-weight:700;letter-spacing:.06em}
+
+.screen{display:none}
+.screen.on{display:block}
+.screen-head{margin-bottom:16px}
+.screen-head h2{margin:0 0 4px;font-size:19px;letter-spacing:.01em}
+.screen-head p{margin:0;color:var(--ink2);font-size:13.5px}
+
+/* ===== スマホ枠（お客様画面） ===== */
+.phone-row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.phone{
+  width:376px;flex:0 0 376px;background:#111;border-radius:34px;padding:10px;
+  box-shadow:0 12px 40px rgba(0,0,0,.22);
+}
+.phone-scr{background:#f7f8f9;border-radius:26px;overflow:hidden;height:722px;display:flex;flex-direction:column}
+.ph-status{background:#fff;padding:7px 18px 3px;display:flex;justify-content:space-between;font-size:11px;color:#666}
+.ph-nav{
+  background:var(--line);color:#fff;padding:11px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;
+}
+.ph-nav .x{margin-left:auto;opacity:.9;font-weight:400}
+.ph-body{flex:1;overflow-y:auto;padding:16px 14px 24px}
+.ph-body::-webkit-scrollbar{width:6px}
+.ph-body::-webkit-scrollbar-thumb{background:#c8ced4;border-radius:3px}
+.ph-tabbar{
+  background:#fff;border-top:1px solid var(--bd);display:flex;
+}
+.ph-tabbar div{flex:1;text-align:center;padding:9px 0 11px;font-size:10.5px;color:var(--ink3);line-height:1.4}
+.ph-tabbar div.on{color:var(--line);font-weight:700}
+.ph-tabbar .ic{display:block;font-size:17px;line-height:1.1}
+
+.phone-note{flex:1;min-width:280px}
+.phone-note h3{font-size:14.5px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.phone-note ul{margin:0 0 20px;padding-left:1.15em;font-size:13.5px;color:var(--ink2)}
+.phone-note li{margin-bottom:7px}
+.phone-note li b{color:var(--ink)}
+
+/* ===== 会員証カード ===== */
+.memcard{
+  border-radius:16px;padding:18px 18px 16px;color:#fff;margin-bottom:14px;
+  background:linear-gradient(135deg,#c99a2e,#a97a17);box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.memcard .shop{font-size:11.5px;opacity:.85;letter-spacing:.04em}
+.memcard .rank{font-size:26px;font-weight:800;letter-spacing:.04em;margin:2px 0 1px;display:flex;align-items:center;gap:8px}
+.memcard .rank .crown{font-size:20px}
+.memcard .who{font-size:13px;opacity:.95;margin-bottom:14px}
+.memcard .pt{display:flex;align-items:flex-end;gap:6px}
+.memcard .pt .n{font-size:34px;font-weight:800;line-height:1}
+.memcard .pt .u{font-size:13px;opacity:.9;padding-bottom:3px}
+.memcard .pt .lbl{font-size:11.5px;opacity:.85;margin-left:auto;padding-bottom:4px;text-align:right;line-height:1.5}
+
+.progress-box{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.progress-box .t{font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+.progress-box .t b{color:var(--ink);font-size:14px}
+.bar{height:9px;background:#e9edf1;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c99a2e,#7c5cbf);border-radius:99px}
+.progress-box .sub{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:6px}
+
+.qr-box{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center;margin-bottom:14px}
+.qr-box .cap{font-size:12px;color:var(--ink2);margin-bottom:10px}
+.qr{width:132px;height:132px;margin:0 auto 8px;background:
+  repeating-linear-gradient(0deg,#1b1f23 0 6px,#fff 6px 12px),
+  repeating-linear-gradient(90deg,#1b1f23 0 6px,transparent 6px 12px);
+  background-blend-mode:screen;border:6px solid #fff;outline:1px solid var(--bd);border-radius:4px}
+.qr-box .code{font-family:ui-monospace,Consolas,monospace;font-size:15px;letter-spacing:.14em;font-weight:700}
+
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mini-stats div{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:11px 12px}
+.mini-stats .k{font-size:11px;color:var(--ink3)}
+.mini-stats .v{font-size:19px;font-weight:700}
+.mini-stats .v small{font-size:11.5px;font-weight:500;color:var(--ink2)}
+
+.alertline{
+  background:#fff4f4;border:1px solid #f5b5b5;color:#9b2c2c;border-radius:10px;
+  padding:10px 12px;font-size:12.5px;margin-bottom:14px;
+}
+.alertline b{display:block;font-size:13px}
+
+.sec-t{font-size:12.5px;font-weight:700;color:var(--ink2);margin:18px 0 8px;letter-spacing:.04em}
+
+.hist{background:#fff;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.hist .row{display:flex;gap:10px;padding:11px 13px;border-bottom:1px solid #eef1f4;align-items:center}
+.hist .row:last-child{border-bottom:0}
+.hist .d{font-size:11px;color:var(--ink3);width:64px;flex:0 0 64px;line-height:1.4}
+.hist .m{flex:1;font-size:12.5px;line-height:1.5}
+.hist .m small{display:block;color:var(--ink3);font-size:10.5px}
+.hist .p{font-weight:700;font-size:13.5px;white-space:nowrap}
+.hist .p.plus{color:var(--line-d)}
+.hist .p.minus{color:#c0392b}
+
+.ranklist{display:flex;flex-direction:column;gap:9px}
+.rank-item{
+  background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:12px 13px;
+  display:flex;align-items:center;gap:11px;position:relative;overflow:hidden;
+}
+.rank-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#ccc)}
+.rank-item.cur{border-color:var(--gold);background:#fffdf5;box-shadow:0 0 0 2px rgba(201,154,46,.18)}
+.rank-item .nm{font-weight:700;font-size:14.5px;padding-left:5px;width:92px;flex:0 0 92px}
+.rank-item .cd{font-size:11.5px;color:var(--ink2);flex:1;line-height:1.5}
+.rank-item .rt{text-align:right;font-size:11px;color:var(--ink2);white-space:nowrap;line-height:1.5}
+.rank-item .rt b{display:block;font-size:16px;color:var(--ink)}
+.cur-tag{position:absolute;right:8px;top:-1px;background:var(--gold);color:#fff;font-size:9.5px;padding:2px 7px;border-radius:0 0 5px 5px;font-weight:700}
+
+.coupon{
+  background:#fff;border:1px dashed #d5b3b3;border-radius:var(--r);padding:0;margin-bottom:11px;overflow:hidden;display:flex;
+}
+.coupon .lft{background:linear-gradient(160deg,#e5545a,#c0392b);color:#fff;width:74px;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;text-align:center}
+.coupon .lft .big{font-size:23px;font-weight:800;line-height:1}
+.coupon .lft .sm{font-size:9.5px;opacity:.92;margin-top:3px}
+.coupon .rgt{padding:11px 13px;flex:1}
+.coupon .rgt .ttl{font-weight:700;font-size:13.5px;margin-bottom:3px}
+.coupon .rgt .exp{font-size:11px;color:var(--ink3)}
+.coupon .rgt .btn{margin-top:8px;background:var(--line);color:#fff;text-align:center;padding:7px;border-radius:7px;font-size:12.5px;font-weight:700}
+.coupon.used{opacity:.5}
+.coupon.used .rgt .btn{background:#b8bfc6}
+
+.formcard{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:15px 14px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.fld label .req{color:#c0392b;font-size:10.5px;margin-left:5px;font-weight:700}
+.fld .inp{
+  width:100%;border:1px solid var(--bd);border-radius:8px;padding:10px 11px;
+  font:inherit;font-size:14px;background:#fbfcfd;color:var(--ink);
+}
+.fld .hint{font-size:11px;color:var(--ink3);margin-top:4px}
+.fld .row2{display:flex;gap:8px}
+.btn-primary{
+  display:block;width:100%;background:var(--line);color:#fff;border:0;border-radius:9px;
+  padding:13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+}
+.pp-note{font-size:11px;color:var(--ink3);text-align:center;margin-top:11px;line-height:1.6}
+
+/* ===== 管理画面 ===== */
+.admin{
+  background:#fff;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.adm-top{background:#232b33;color:#fff;padding:11px 18px;display:flex;align-items:center;gap:14px;font-size:14px}
+.adm-top .lg{font-weight:700}
+.adm-top .me{margin-left:auto;font-size:12.5px;opacity:.85}
+.adm-body{display:flex;min-height:560px}
+.adm-side{
+  width:186px;flex:0 0 186px;background:#f6f8fa;border-right:1px solid var(--bd);padding:12px 0;
+}
+.adm-side a{display:block;padding:9px 18px;font-size:13px;color:var(--ink2);text-decoration:none;border-left:3px solid transparent}
+.adm-side a.on{background:#fff;color:var(--ink);font-weight:700;border-left-color:var(--accent)}
+.adm-side .grp{font-size:10.5px;color:var(--ink3);padding:12px 18px 5px;font-weight:700;letter-spacing:.06em}
+.adm-main{flex:1;padding:20px 22px;min-width:0;overflow-x:auto}
+.adm-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.adm-h h3{margin:0;font-size:17px}
+.adm-h .sp{margin-left:auto}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:11px;margin-bottom:18px}
+.kpi{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:12px 13px}
+.kpi .k{font-size:11px;color:var(--ink3)}
+.kpi .v{font-size:22px;font-weight:700;line-height:1.3}
+.kpi .v small{font-size:12px;color:var(--ink2);font-weight:500}
+
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.toolbar select,.toolbar input{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;background:#fff}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:8px 15px;border-radius:7px;border:1px solid var(--bd);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#f6f8fa}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#1d4ed8}
+.btn.sm{padding:5px 11px;font-size:12px}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{
+  text-align:left;background:#f6f8fa;border-bottom:1px solid var(--bd);
+  padding:9px 11px;font-size:11.5px;color:var(--ink2);font-weight:700;white-space:nowrap;
+}
+table.tbl td{padding:10px 11px;border-bottom:1px solid #eff2f5;white-space:nowrap}
+table.tbl tr:hover td{background:#fafcfe}
+table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.02em}
+.b-regular{background:var(--regular)} .b-bronze{background:var(--bronze)} .b-silver{background:var(--silver)}
+.b-gold{background:var(--gold)} .b-premium{background:var(--premium)} .b-vip{background:var(--vip)}
+.pill{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;background:#eef2f6;color:var(--ink2);font-weight:600}
+.pill.fix{background:#fef3c7;color:#92400e}
+.pill.ok{background:#dcfce7;color:#166534}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--bd);border-radius:10px;padding:15px 16px}
+.panel h4{margin:0 0 12px;font-size:14px;padding-bottom:8px;border-bottom:1px solid #eef1f4}
+.panel h4 .sub{font-weight:400;font-size:11.5px;color:var(--ink3);margin-left:6px}
+
+dl.kv{margin:0;font-size:13px}
+dl.kv div{display:flex;padding:7px 0;border-bottom:1px solid #f2f5f7}
+dl.kv div:last-child{border-bottom:0}
+dl.kv dt{width:104px;flex:0 0 104px;color:var(--ink3);font-size:12px}
+dl.kv dd{margin:0;flex:1}
+
+.set-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f2f5f7;flex-wrap:wrap}
+.set-row:last-child{border-bottom:0}
+.set-row .nm{width:104px;flex:0 0 104px;font-weight:700;font-size:13px}
+.set-row input[type=number],.set-row input[type=text]{
+  font:inherit;font-size:13px;width:76px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;text-align:right;background:#fff;
+}
+.set-row input[type=text]{text-align:left;width:106px}
+.set-row .u{font-size:12px;color:var(--ink2)}
+.set-row .sw{width:20px;height:20px;border-radius:5px;border:1px solid rgba(0,0,0,.12)}
+
+.radio-line{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.radio-line label{font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.calcbox{background:#f0f7ff;border:1px solid #bfdbfe;border-radius:9px;padding:13px 15px;margin-top:14px}
+.calcbox .ln{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.calcbox .ln.tot{border-top:1px dashed #93c5fd;margin-top:7px;padding-top:9px;font-weight:700;font-size:16px}
+.calcbox .ln .v{font-variant-numeric:tabular-nums}
+.calcbox .memo{font-size:11.5px;color:#1e40af;margin-top:7px}
+
+.target-box{background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:13px 15px;margin-top:14px}
+.target-box .n{font-size:27px;font-weight:800;color:#15803d;line-height:1.2}
+.target-box .n small{font-size:13px;font-weight:600}
+.target-box .d{font-size:12px;color:#166534}
+
+.preview-msg{
+  background:#e9f7ea;border:1px solid #b9e3bd;border-radius:10px;padding:12px 14px;
+  font-size:13px;white-space:pre-wrap;line-height:1.8;margin-top:12px;position:relative;
+}
+.preview-msg .tag{position:absolute;right:10px;top:-9px;background:var(--line);color:#fff;font-size:10px;padding:1px 8px;border-radius:99px;font-weight:700}
+
+.opt-note{
+  margin-top:16px;background:#f8fafc;border:1px dashed var(--bd);border-radius:9px;
+  padding:12px 14px;font-size:12.5px;color:var(--ink2);
+}
+.opt-note b{color:var(--ink)}
+
+.foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--bd);font-size:12px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">会員ランク＆ポイント ミニアプリ｜画面サンプル
+      <small>制作：タク（Taku）／確認用のたたき台です</small>
+    </div>
+    <div class="dummy-flag">表示中のデータはすべて架空のサンプルです</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="notice">
+    <b>この資料について。</b>
+    ご発注時にお約束した「ダミーデータを入れた実際の画面」です。表示している院名・お名前・電話番号・数値はすべて架空のもので、実在の方の情報は含みません。
+    ボタンや入力欄は<b>実際に触って動きます</b>（数字を変えると、その場で計算やプレビューが変わります）。データの保存はまだしないつくりです。<br>
+    ランクの段階・回数・還元率は、<b>8/14にいただいた草案</b>をそのまま入れています。あとから管理画面上で変更できますので、この時点で確定していただく必要はありません。
+  </div>
+
+  <div class="tabs" id="tabs">
+    <span class="tabgroup-label">お客様画面</span>
+    <button data-s="c1" aria-selected="true">会員証（ホーム）</button>
+    <button data-s="c2">ポイント履歴</button>
+    <button data-s="c3">ランクと特典</button>
+    <button data-s="c4">クーポン</button>
+    <button data-s="c5">はじめての登録</button>
+    <span class="tabgroup-label" style="margin-left:10px">管理画面</span>
+    <button data-s="a1">顧客一覧</button>
+    <button data-s="a2">顧客カルテ</button>
+    <button data-s="a3">来院登録</button>
+    <button data-s="a4">ランク設定</button>
+    <button data-s="a5">ポイント設定</button>
+    <button data-s="a6">LINE配信</button>
+  </div>
+
+<!-- ============ C1 会員証 ============ -->
+<section class="screen on" id="c1">
+  <div class="screen-head">
+    <h2>お客様画面①　会員証（ホーム）</h2>
+    <p>患者さまがLINEからミニアプリを開いて、最初に目に入る画面です。</p>
+  </div>
+  <div class="phone-row">
+    <div class="phone"><div class="phone-scr">
+      <div class="ph-status"><span>9:41</span><span>◎ ▮▮▮ ▮</span></div>
+      <div class="ph-nav"><span>◎</span><span>さくら整体院（サンプル）</span><span class="x">✕</span></div>
+      <div class="ph-body">
+
+        <div class="memcard">
+          <div class="shop">さくら整体院（サンプル）　会員証</div>
+          <div class="rank"><span class="crown">♛</span>ゴールド</div>
+          <div class="who">サンプル 花子 さま　／　会員番号 S-0142</div>
+          <div class="pt">
+            <span class="n">1,240</span><span class="u">pt</span>
+            <span class="lbl">うち 320pt は<br>2026/09/30 まで</span>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="t">次のランク <b>プレミアム</b> まで、あと <b>38回</b></div>
+          <div class="bar"><i style="width:62%"></i></div>
+          <div class="sub"><span>ゴールド 50回</span><span>62 / 100回</span><span>プレミアム 100回</span></div>
+        </div>
+
+        <div class="mini-stats">
+          <div><div class="k">ご来院回数</div><div class="v">62<small> 回</small></div></div>
+          <div><div class="k">最終ご来院</div><div class="v" style="font-size:15px">8月10日<small>（7日前）</small></div></div>
+        </div>
+
+        <div class="alertline">
+          <b>320pt の有効期限が近づいています</b>
+          9月30日までにご利用ください。期限の30日前にもLINEでお知らせします。
+        </div>
+
+        <div class="qr-box">
+          <div class="cap">受付でこの画面をご提示ください</div>
+          <div class="qr"></div>
+          <div class="code">S-0142</div>
+        </div>
+
+        <div class="sec-t">最近のポイント</div>
+        <div class="hist">
+          <div class="row"><div class="d">8/10<br>（月）</div><div class="m">ご来院ポイント<small>90分コース 9,900円</small></div><div class="p plus">+892</div></div>
+          <div class="row"><div class="d">7/06<br>（日）</div><div class="m">ポイントのご利用<small>お会計に充当</small></div><div class="p minus">−500</div></div>
+          <div class="row"><div class="d">6/14<br>（土）</div><div class="m">お誕生月プレゼント<small>ゴールド会員さま</small></div><div class="p plus">+300</div></div>
+        </div>
+
+      </div>
+      <div class="ph-tabbar">
+        <div class="on"><span class="ic">▣</span>会員証</div>
+        <div><span class="ic">◷</span>履歴</div>
+        <div><span class="ic">♛</span>ランク</div>
+        <div><span class="ic">◧</span>クーポン</div>
+      </div>
+    </div></div>
+
+    <div class="phone-note">
+      <h3>この画面で見ていただきたいこと</h3>
+      <ul>
+        <li><b>ランクと保有ポイントを、いちばん上に大きく。</b>患者さまが開いた瞬間に「自分は今ゴールドで、1,240pt持っている」と分かるようにしています。</li>
+        <li><b>「次のランクまであと38回」を出しています。</b>ここが、通っていただく動機になる部分だと考えています。文言や出し方はご希望に合わせて調整できます。</li>
+        <li><b>失効が近いポイントを、赤い枠で先に伝えています。</b>LINE配信でも別途お知らせしますが、開いた時点でも目に入るようにしました。</li>
+        <li><b>受付での提示は会員番号（S-0142）だけでも足ります。</b>QRの読み取り機をご用意いただく必要はありません。スタッフさまが管理画面で番号を入れる運用でも回ります。</li>
+      </ul>
+      <h3>調整できるところ</h3>
+      <ul>
+        <li>院名・ロゴ・カードの色（ランクごとの色も含めて）</li>
+        <li>「ご来院回数」「最終ご来院」など、表示する項目の入れ替え</li>
+        <li>下のタブの並び順と名前</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C2 ポイント履歴 ============ -->
+<section class="screen" id="c2">
+  <div class="screen-head">
+    <h2>お客様画面②　ポイント履歴</h2>
+    <p>「いつ、何で、何ポイント増えたか」を患者さまご自身で確認できる画面です。お問い合わせを減らす目的の画面でもあります。</p>
+  </div>
+  <div class="phone-row">
+    <div class="phone"><div class="phone-scr">
+      <div class="ph-status"><span>9:41</span><span>◎ ▮▮▮ ▮</span></div>
+      <div class="ph-nav"><span>◎</span><span>ポイント履歴</span><span class="x">✕</span></div>
+      <div class="ph-body">
+        <div class="mini-stats" style="grid-template-columns:1fr">
+          <div><div class="k">現在の保有ポイント</div><div class="v" style="font-size:28px">1,240<small> pt</small></div></div>
+        </div>
+        <div class="alertline" style="background:#fffbeb;border-color:#fcd34d;color:#78350f">
+          <b>まもなく期限をむかえるポイント</b>
+          320pt ／ 2026年9月30日まで
+        </div>
+
+        <div class="sec-t">2026年 8月</div>
+        <div class="hist">
+          <div class="row"><div class="d">8/10<br>（月）</div><div class="m">ご来院ポイント<small>90分コース 9,900円／ゴールド 8%</small></div><div class="p plus">+792</div></div>
+          <div class="row"><div class="d">8/10<br>（月）</div><div class="m">ご来院ボーナス<small>1回のご来院につき</small></div><div class="p plus">+100</div></div>
+        </div>
+
+        <div class="sec-t">2026年 7月</div>
+        <div class="hist">
+          <div class="row"><div class="d">7/06<br>（日）</div><div class="m">ポイントのご利用<small>お会計に充当</small></div><div class="p minus">−500</div></div>
+          <div class="row"><div class="d">7/06<br>（日）</div><div class="m">ご来院ポイント<small>60分コース 6,600円／ゴールド 8%</small></div><div class="p plus">+528</div></div>
+          <div class="row"><div class="d">7/06<br>（日）</div><div class="m">ご来院ボーナス<small>1回のご来院につき</small></div><div class="p plus">+100</div></div>
+        </div>
+
+        <div class="sec-t">2026年 6月</div>
+        <div class="hist">
+          <div class="row"><div class="d">6/22<br>（月）</div><div class="m">早期ご来院ボーナス<small>45日以内のご来院／ゴールド</small></div><div class="p plus">+100</div></div>
+          <div class="row"><div class="d">6/22<br>（月）</div><div class="m">ご来院ポイント<small>50分コース 5,500円／ゴールド 8%</small></div><div class="p plus">+440</div></div>
+          <div class="row"><div class="d">6/14<br>（土）</div><div class="m">お誕生月プレゼント<small>ゴールド会員さま</small></div><div class="p plus">+300</div></div>
+          <div class="row"><div class="d">6/01<br>（月）</div><div class="m">ランクアップのお祝い<small>シルバー → ゴールド</small></div><div class="p plus">+500</div></div>
+        </div>
+      </div>
+      <div class="ph-tabbar">
+        <div><span class="ic">▣</span>会員証</div>
+        <div class="on"><span class="ic">◷</span>履歴</div>
+        <div><span class="ic">♛</span>ランク</div>
+        <div><span class="ic">◧</span>クーポン</div>
+      </div>
+    </div></div>
+
+    <div class="phone-note">
+      <h3>この画面で見ていただきたいこと</h3>
+      <ul>
+        <li><b>1回のご来院で、行が2〜3本に分かれます。</b>「施術料の8%」と「来院1回につき100pt」を別々に記録しているためです。ご相談いただいた<b>「来院ポイント＋利用金額％の併用」</b>が、患者さまから見てどう見えるかがこの画面です。</li>
+        <li><b>内訳に「ゴールド 8%」と書いています。</b>ここを出すと「ランクが上がると得だ」が伝わりますが、他ランクの方との比較が気になる場合は消せます。<b>出す／出さないをご指定ください。</b></li>
+        <li><b>ご相談にあった「〇日以内で〇ポイント」は「早期ご来院ボーナス」として入れています。</b>6/22の行がそれです。名前はご希望のものに変えられます。</li>
+      </ul>
+      <h3>まだ決めていないこと</h3>
+      <ul>
+        <li>ポイントを<b>お会計で使えるようにするか</b>（7/06の「−500」の行）。使える場合の「1pt＝1円」などのレートも設定できます。使わない運用にもできます。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C3 ランクと特典 ============ -->
+<section class="screen" id="c3">
+  <div class="screen-head">
+    <h2>お客様画面③　ランクと特典の一覧</h2>
+    <p>「どうすれば上がるのか」「上がると何が得か」を1枚で見せる画面です。</p>
+  </div>
+  <div class="phone-row">
+    <div class="phone"><div class="phone-scr">
+      <div class="ph-status"><span>9:41</span><span>◎ ▮▮▮ ▮</span></div>
+      <div class="ph-nav"><span>◎</span><span>ランクと特典</span><span class="x">✕</span></div>
+      <div class="ph-body">
+        <div class="progress-box" style="margin-bottom:16px">
+          <div class="t">サンプル 花子 さまは いま <b>ゴールド</b>（62回）</div>
+          <div class="bar"><i style="width:62%"></i></div>
+          <div class="sub"><span>プレミアムまで あと38回</span><span>62 / 100回</span></div>
+        </div>
+
+        <div class="ranklist" id="custRankList">
+          <!-- JSで描画（ランク設定画面と連動） -->
+        </div>
+
+        <div class="sec-t">補足</div>
+        <div style="background:#fff;border:1px solid var(--bd);border-radius:12px;padding:13px;font-size:12px;color:var(--ink2);line-height:1.85">
+          ・ランクはご来院の回数に応じて自動で上がります。<br>
+          ・最終ご来院から一定の期間が空いた場合、ひとつ下のランクに変わることがあります。その前にLINEでお知らせします。<br>
+          ・還元率は、施術料に対して付与されるポイントの割合です。
+        </div>
+      </div>
+      <div class="ph-tabbar">
+        <div><span class="ic">▣</span>会員証</div>
+        <div><span class="ic">◷</span>履歴</div>
+        <div class="on"><span class="ic">♛</span>ランク</div>
+        <div><span class="ic">◧</span>クーポン</div>
+      </div>
+    </div></div>
+
+    <div class="phone-note">
+      <h3>この画面で見ていただきたいこと</h3>
+      <ul>
+        <li><b>この一覧は、管理画面の「ランク設定」と直結しています。</b>タブの「ランク設定」で回数や還元率を書き換えて、この画面に戻ってきてみてください。<b>その場で反映されます。</b>実物も同じ動きです。</li>
+        <li><b>還元率について、確認をお願いします。</b>8/14に「3％・5％・８％・10％など」と4つ伺いましたが、ランクは5段階です。ここでは
+          ブロンズ3％／シルバー5％／ゴールド8％／プレミアム10％／<b>VIP 12％</b>と仮に置きました。VIPの数字をお決めください。</li>
+        <li><b>10回未満の方の扱いも仮置きです。</b>「一般（1％）」としています。10回未満は0％にする、あるいは最初からブロンズ扱いにする、どちらでも組めます。</li>
+        <li><b>「〇日以内で〇ポイント」もランクごとに仮の数字を入れています。</b>（ブロンズ60日/50pt 〜 VIP 30日/200pt）。この考え方で合っているかだけ見てください。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C4 クーポン ============ -->
+<section class="screen" id="c4">
+  <div class="screen-head">
+    <h2>お客様画面④　クーポン</h2>
+    <p>誕生月クーポン・ランクアップ特典など、条件に合った方にだけ届いたクーポンが並びます。</p>
+  </div>
+  <div class="phone-row">
+    <div class="phone"><div class="phone-scr">
+      <div class="ph-status"><span>9:41</span><span>◎ ▮▮▮ ▮</span></div>
+      <div class="ph-nav"><span>◎</span><span>クーポン</span><span class="x">✕</span></div>
+      <div class="ph-body">
+        <div class="sec-t">ご利用いただけるクーポン（2件）</div>
+
+        <div class="coupon">
+          <div class="lft"><span class="big">500</span><span class="sm">円 OFF</span></div>
+          <div class="rgt">
+            <div class="ttl">お誕生月クーポン</div>
+            <div class="exp">2026年6月30日まで　／　1回かぎり</div>
+            <div class="btn">受付で見せる</div>
+          </div>
+        </div>
+
+        <div class="coupon">
+          <div class="lft" style="background:linear-gradient(160deg,#c99a2e,#a97a17)"><span class="big">♛</span><span class="sm">ゴールド昇格</span></div>
+          <div class="rgt">
+            <div class="ttl">ランクアップのお祝い　1,000円OFF</div>
+            <div class="exp">2026年8月31日まで　／　1回かぎり</div>
+            <div class="btn">受付で見せる</div>
+          </div>
+        </div>
+
+        <div class="sec-t">ご利用済み・期限切れ（1件）</div>
+        <div class="coupon used">
+          <div class="lft" style="background:#94a3b8"><span class="big">10</span><span class="sm">% OFF</span></div>
+          <div class="rgt">
+            <div class="ttl">ごぶさたクーポン</div>
+            <div class="exp">2026年5月20日に利用済み</div>
+            <div class="btn">利用済み</div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--bd);border-radius:12px;padding:13px;font-size:12px;color:var(--ink2);margin-top:18px;line-height:1.85">
+          クーポンは受付でこの画面をご提示ください。スタッフが「利用済み」に切り替えます。
+        </div>
+      </div>
+      <div class="ph-tabbar">
+        <div><span class="ic">▣</span>会員証</div>
+        <div><span class="ic">◷</span>履歴</div>
+        <div><span class="ic">♛</span>ランク</div>
+        <div class="on"><span class="ic">◧</span>クーポン</div>
+      </div>
+    </div></div>
+
+    <div class="phone-note">
+      <h3>この画面で見ていただきたいこと</h3>
+      <ul>
+        <li><b>8/13にご質問いただいた「誕生日クーポン」「ランクアップ特典クーポン」が、患者さまの側でどう見えるか</b>がこの画面です。誰に配るかは自動で選ばれるので、対象者をお探しいただく作業は不要です。</li>
+        <li><b>使用済みへの切り替えは、受付のスタッフさまが管理画面で行う想定です。</b>患者さまご自身が押すつくりにもできますが、押し間違い・自宅での誤操作が起きやすいため、受付側での操作をおすすめしています。</li>
+        <li><b>「ごぶさたクーポン」は、来院が空いた方への配信の例です。</b>ランクダウンの予告と同時に送る、といった組み方もできます。</li>
+      </ul>
+      <div class="opt-note">
+        <b>回数券は、この画面には入れていません。</b>8/7にお伝えしたとおり、回数券と決済は別途お見積りの範囲のためです。今回のお見積り（50,000円）の中身だけを表示しています。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C5 初回登録 ============ -->
+<section class="screen" id="c5">
+  <div class="screen-head">
+    <h2>お客様画面⑤　はじめての登録</h2>
+    <p>LINEからミニアプリを初めて開いた方に、1度だけ出る画面です。</p>
+  </div>
+  <div class="phone-row">
+    <div class="phone"><div class="phone-scr">
+      <div class="ph-status"><span>9:41</span><span>◎ ▮▮▮ ▮</span></div>
+      <div class="ph-nav"><span>◎</span><span>会員登録</span><span class="x">✕</span></div>
+      <div class="ph-body">
+        <div style="text-align:center;margin-bottom:16px">
+          <div style="font-size:15px;font-weight:700">さくら整体院（サンプル）</div>
+          <div style="font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.7">
+            会員証のご登録をお願いします。<br>次回のご来院からポイントがたまります。
+          </div>
+        </div>
+
+        <div class="formcard">
+          <div class="fld">
+            <label>お名前 <span class="req">必須</span></label>
+            <div class="row2">
+              <input class="inp" type="text" placeholder="姓" value="サンプル">
+              <input class="inp" type="text" placeholder="名" value="花子">
+            </div>
+          </div>
+          <div class="fld">
+            <label>お名前（かな） <span class="req">必須</span></label>
+            <div class="row2">
+              <input class="inp" type="text" placeholder="せい" value="さんぷる">
+              <input class="inp" type="text" placeholder="めい" value="はなこ">
+            </div>
+          </div>
+          <div class="fld">
+            <label>電話番号 <span class="req">必須</span></label>
+            <input class="inp" type="text" value="090-0000-0142">
+            <div class="hint">院のカルテと照らし合わせるために使います。</div>
+          </div>
+          <div class="fld">
+            <label>生年月日 <span class="req">必須</span></label>
+            <input class="inp" type="text" value="1990年6月14日">
+            <div class="hint">お誕生月のプレゼントにのみ使用します。</div>
+          </div>
+          <div class="fld">
+            <label>当院のご利用について</label>
+            <select class="inp"><option>これから初めて伺います</option><option selected>すでに通っています</option></select>
+            <div class="hint">「すでに通っています」を選ぶと、院の記録と照合してこれまでのご来院回数を引き継ぎます。</div>
+          </div>
+          <button class="btn-primary">この内容で登録する</button>
+          <div class="pp-note">「登録する」を押すと、<u>プライバシーポリシー</u>に同意したものとみなされます。</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="phone-note">
+      <h3>この画面で見ていただきたいこと</h3>
+      <ul>
+        <li><b>入力項目は、この4つでよいかを見てください。</b>氏名・かな・電話番号・生年月日にしています。減らすほど登録してもらいやすくなり、増やすほど配信の絞り込みが細かくできます。</li>
+        <li><b>「すでに通っています」の選択肢を入れてあります。</b>8/12にご相談した「順次登録していく」進め方に対応する部分です。既存の患者さまが登録された際に、これまでのご来院回数を引き継いでランクを付けられます。<br>
+          照合は<b>電話番号</b>で行う想定にしています。カルテ側で電話番号がそろっているかどうか、確認をお願いできますか。そろっていない場合は、受付で番号をお伝えいただく運用になります。</li>
+        <li><b>お名前はLINEのアカウント名では取れません。</b>ご本人に打っていただく必要があります（LINE側の仕様です）。ここは短くしておくのがおすすめです。</li>
+        <li><b>プライバシーポリシーの文面は、こちらでたたき台をご用意します。</b>審査でも必要になります。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A1 顧客一覧 ============ -->
+<section class="screen" id="a1">
+  <div class="screen-head">
+    <h2>管理画面①　顧客一覧</h2>
+    <p>院のパソコン・タブレットで開く画面です。スタッフさまが毎日いちばん多く触るところです。</p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" class="on">顧客一覧</a>
+        <a href="#" data-goto="a3">来院登録</a>
+        <a href="#" data-goto="a6">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" data-goto="a4">ランク設定</a>
+        <a href="#" data-goto="a5">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h"><h3>顧客一覧</h3><span class="sp"></span>
+          <button class="btn">CSVで書き出し</button>
+          <button class="btn pri">＋ 新規登録</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="k">登録会員</div><div class="v">248<small> 名</small></div></div>
+          <div class="kpi"><div class="k">アクティブ（365日以内）</div><div class="v">231<small> 名</small></div></div>
+          <div class="kpi"><div class="k">今月のご来院</div><div class="v">86<small> 件</small></div></div>
+          <div class="kpi"><div class="k">今月の誕生月</div><div class="v">19<small> 名</small></div></div>
+          <div class="kpi"><div class="k">失効間近ポイント保有</div><div class="v">34<small> 名</small></div></div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" placeholder="お名前・かな・電話番号で検索" style="width:230px">
+          <select><option>ランク：すべて</option><option>一般</option><option>ブロンズ</option><option>シルバー</option><option selected>ゴールド</option><option>プレミアム</option><option>VIP</option></select>
+          <select><option>最終来院：すべて</option><option>30日以内</option><option>60日以上あいている</option><option>90日以上あいている</option></select>
+          <select><option>誕生月：すべて</option><option>今月</option><option>来月</option></select>
+          <button class="btn">絞り込む</button>
+          <span style="margin-left:auto;font-size:12px;color:var(--ink3)">248件中 1〜8件を表示</span>
+        </div>
+
+        <table class="tbl">
+          <thead><tr>
+            <th>会員番号</th><th>お名前</th><th>ランク</th><th class="num">来院回数</th><th class="num">保有pt</th>
+            <th>最終来院</th><th>誕生日</th><th>電話番号</th><th>状態</th><th></th>
+          </tr></thead>
+          <tbody>
+            <tr><td>S-0142</td><td>サンプル 花子</td><td><span class="badge b-gold">ゴールド</span></td><td class="num">62</td><td class="num">1,240</td><td>2026/08/10</td><td>6/14</td><td>090-0000-0142</td><td><span class="pill ok">通常</span></td><td><button class="btn sm" data-goto="a2">カルテ</button></td></tr>
+            <tr><td>S-0031</td><td>ダミー 一郎</td><td><span class="badge b-vip">VIP</span></td><td class="num">168</td><td class="num">4,820</td><td>2026/08/15</td><td>11/02</td><td>090-0000-0031</td><td><span class="pill fix">ランク固定</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0208</td><td>テスト 三郎</td><td><span class="badge b-premium">プレミアム</span></td><td class="num">104</td><td class="num">2,110</td><td>2026/07/29</td><td>3/21</td><td>090-0000-0208</td><td><span class="pill ok">通常</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0077</td><td>サンプル 次郎</td><td><span class="badge b-silver">シルバー</span></td><td class="num">31</td><td class="num">640</td><td>2026/08/12</td><td>8/08</td><td>090-0000-0077</td><td><span class="pill ok">通常</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0119</td><td>ダミー 四郎</td><td><span class="badge b-bronze">ブロンズ</span></td><td class="num">14</td><td class="num">180</td><td>2026/05/02</td><td>1/17</td><td>090-0000-0119</td><td><span class="pill" style="background:#fee2e2;color:#991b1b">ランクダウン予告済</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0233</td><td>テスト 花代</td><td><span class="badge b-gold">ゴールド</span></td><td class="num">57</td><td class="num">980</td><td>2026/08/09</td><td>6/30</td><td>090-0000-0233</td><td><span class="pill ok">通常</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0250</td><td>サンプル 五郎</td><td><span class="badge b-regular">一般</span></td><td class="num">3</td><td class="num">40</td><td>2026/08/16</td><td>9/05</td><td>090-0000-0250</td><td><span class="pill ok">通常</span></td><td><button class="btn sm">カルテ</button></td></tr>
+            <tr><td>S-0004</td><td>ダミー 六子</td><td><span class="badge b-premium">プレミアム</span></td><td class="num">117</td><td class="num">3,050</td><td>2026/06/18</td><td>2/11</td><td>090-0000-0004</td><td><span class="pill ok">通常</span></td><td><button class="btn sm">カルテ</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:20px">
+    <div class="panel">
+      <h4>この画面で見ていただきたいこと</h4>
+      <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+        <li><b>上の絞り込みが、そのままLINE配信の条件になります。</b>「60日以上あいている方」で絞って、その全員に配信、という流れです。</li>
+        <li><b>「ランク固定」の状態が一覧で分かるようにしています。</b>8/10にご質問いただいた「特定のお客様だけ手動で固定」の反映先です。固定中の方は自動ランクダウンの対象外になります。</li>
+        <li><b>件数は248名で表示しています。</b>8/12に伺った「アクティブ250名ほど」に合わせた架空の数字です。1,000名規模でも同じ速度で動きます。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>確認をお願いしたいこと</h4>
+      <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+        <li><b>この一覧に、他に出したい項目はありますか。</b>（例：担当スタッフ、次回のご予約日、メモ欄）独自項目は追加できます。</li>
+        <li><b>スタッフさまごとにログインを分けますか。</b>「誰がポイントを付けたか」を残せるようになります。分けない場合は院で1つの共通ログインになります。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A2 顧客カルテ ============ -->
+<section class="screen" id="a2">
+  <div class="screen-head">
+    <h2>管理画面②　顧客カルテ（1名の詳細）</h2>
+    <p>手動でのポイント調整、ランクの固定、履歴の確認をここで行います。</p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" class="on" data-goto="a1">顧客一覧</a>
+        <a href="#" data-goto="a3">来院登録</a>
+        <a href="#" data-goto="a6">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" data-goto="a4">ランク設定</a>
+        <a href="#" data-goto="a5">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h">
+          <h3>サンプル 花子　<span class="badge b-gold" style="vertical-align:2px">ゴールド</span></h3>
+          <span style="font-size:12.5px;color:var(--ink3)">会員番号 S-0142</span>
+          <span class="sp"></span>
+          <button class="btn" data-goto="a1">← 一覧に戻る</button>
+        </div>
+
+        <div class="two">
+          <div class="panel">
+            <h4>基本情報</h4>
+            <dl class="kv">
+              <div><dt>お名前</dt><dd>サンプル 花子（さんぷる はなこ）</dd></div>
+              <div><dt>電話番号</dt><dd>090-0000-0142</dd></div>
+              <div><dt>生年月日</dt><dd>1990年6月14日（誕生月：6月）</dd></div>
+              <div><dt>ご来院回数</dt><dd>62回</dd></div>
+              <div><dt>最終ご来院</dt><dd>2026年8月10日（7日前）</dd></div>
+              <div><dt>登録日</dt><dd>2026年1月22日</dd></div>
+              <div><dt>LINE連携</dt><dd><span class="pill ok">連携済み</span></dd></div>
+            </dl>
+            <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm">編集</button><button class="btn sm">来院回数を修正</button></div>
+          </div>
+
+          <div class="panel">
+            <h4>ランク<span class="sub">自動判定と、手動での固定</span></h4>
+            <dl class="kv">
+              <div><dt>現在のランク</dt><dd><span class="badge b-gold">ゴールド</span>（50回〜／自動判定）</dd></div>
+              <div><dt>次のランク</dt><dd>プレミアム まで あと38回</dd></div>
+              <div><dt>ランクダウン</dt><dd>最終来院から180日で1つ下がります<br><span style="font-size:11.5px;color:var(--ink3)">（2027/02/06 予定・30日前に予告配信）</span></dd></div>
+            </dl>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #eef1f4">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox"> <b>このお客様のランクを固定する</b>
+              </label>
+              <div style="font-size:11.5px;color:var(--ink3);margin-top:5px;padding-left:24px">
+                固定すると、来院回数にかかわらずランクが変わりません。自動ランクダウンの対象からも外れます。
+              </div>
+              <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+                <select style="font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--bd);border-radius:6px">
+                  <option>一般</option><option>ブロンズ</option><option>シルバー</option><option selected>ゴールド</option><option>プレミアム</option><option>VIP</option>
+                </select>
+                <button class="btn sm">このランクにする</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two" style="margin-top:18px">
+          <div class="panel">
+            <h4>ポイント<span class="sub">手動での付与・調整</span></h4>
+            <div style="font-size:13px;margin-bottom:12px">
+              保有ポイント <b style="font-size:23px;vertical-align:-2px">1,240</b> pt
+              <span style="color:var(--warn);font-size:12px;margin-left:8px">（うち320ptが 2026/09/30 で失効）</span>
+            </div>
+            <div class="set-row" style="border:0;padding-top:0">
+              <span class="nm">増減</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px"><option>＋ 付与</option><option>− 減算</option></select>
+              <input type="number" value="300"><span class="u">pt</span>
+            </div>
+            <div class="set-row">
+              <span class="nm">理由</span>
+              <input type="text" value="お詫び" style="width:200px">
+              <span style="font-size:11.5px;color:var(--ink3)">履歴に残り、お客様画面にも表示されます</span>
+            </div>
+            <button class="btn pri" style="margin-top:10px">この内容で反映する</button>
+          </div>
+
+          <div class="panel">
+            <h4>直近の履歴</h4>
+            <table class="tbl" style="font-size:12.5px">
+              <thead><tr><th>日付</th><th>内容</th><th class="num">増減</th><th class="num">残高</th></tr></thead>
+              <tbody>
+                <tr><td>08/10</td><td>来院 90分（9,900円）8%</td><td class="num" style="color:#166534">+792</td><td class="num">1,240</td></tr>
+                <tr><td>08/10</td><td>来院ボーナス</td><td class="num" style="color:#166534">+100</td><td class="num">448</td></tr>
+                <tr><td>07/06</td><td>会計で利用</td><td class="num" style="color:#991b1b">−500</td><td class="num">348</td></tr>
+                <tr><td>07/06</td><td>来院 60分（6,600円）8%</td><td class="num" style="color:#166534">+528</td><td class="num">848</td></tr>
+                <tr><td>06/22</td><td>早期来院ボーナス（45日以内）</td><td class="num" style="color:#166534">+100</td><td class="num">320</td></tr>
+                <tr><td>06/14</td><td>誕生月プレゼント</td><td class="num" style="color:#166534">+300</td><td class="num">220</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="opt-note">
+          <b>回数券の残数は、この画面には入れていません。</b>8/7にお伝えしたとおり、回数券は別途お見積りの範囲です。今回は入れずに作っています。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A3 来院登録 ============ -->
+<section class="screen" id="a3">
+  <div class="screen-head">
+    <h2>管理画面③　来院登録（お会計）</h2>
+    <p>受付で毎回使う画面です。ここが遅いと現場が回らないので、いちばん短い手数にしています。</p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" data-goto="a1">顧客一覧</a>
+        <a href="#" class="on">来院登録</a>
+        <a href="#" data-goto="a6">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" data-goto="a4">ランク設定</a>
+        <a href="#" data-goto="a5">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h"><h3>来院登録</h3></div>
+
+        <div class="two">
+          <div class="panel">
+            <h4>1. お客様を選ぶ</h4>
+            <div class="toolbar" style="margin-bottom:8px">
+              <input type="text" value="S-0142" style="width:150px" placeholder="会員番号／お名前／電話番号">
+              <button class="btn">検索</button>
+            </div>
+            <div style="background:#f0f7ff;border:1px solid #bfdbfe;border-radius:9px;padding:12px 14px;font-size:13.5px">
+              <b>サンプル 花子</b>　<span class="badge b-gold">ゴールド</span><br>
+              <span style="font-size:12px;color:var(--ink2)">62回目のご来院　／　保有 1,240pt　／　前回 8/10（7日前）</span>
+            </div>
+
+            <h4 style="margin-top:20px">2. 施術メニューを選ぶ</h4>
+            <div class="radio-line" id="menuPick">
+              <label><input type="radio" name="menu" value="5500"> 50分　5,500円</label>
+              <label><input type="radio" name="menu" value="6600"> 60分　6,600円</label>
+              <label><input type="radio" name="menu" value="9900" checked> 90分　9,900円</label>
+            </div>
+
+            <h4 style="margin-top:16px">3. ポイントを使う（任意）</h4>
+            <div class="set-row" style="border:0;padding-top:0">
+              <span class="nm">利用ポイント</span>
+              <input type="number" id="usePt" value="0" min="0" max="1240"><span class="u">pt（1pt＝1円）</span>
+            </div>
+
+            <button class="btn pri" style="margin-top:14px;padding:11px 26px;font-size:14px">来院を登録する</button>
+          </div>
+
+          <div class="panel">
+            <h4>お会計とポイントの内訳<span class="sub">左を操作すると、その場で変わります</span></h4>
+            <div class="calcbox" id="calcBox">
+              <div class="ln"><span>施術料（<span id="cMenu">90分</span>）</span><span class="v" id="cPrice">9,900 円</span></div>
+              <div class="ln"><span>ポイント利用</span><span class="v" id="cUse">− 0 円</span></div>
+              <div class="ln tot"><span>お支払い金額</span><span class="v" id="cPay">9,900 円</span></div>
+            </div>
+
+            <div class="calcbox" style="background:#f0fdf4;border-color:#86efac">
+              <div class="ln"><span>施術料ポイント（<span id="cRateLbl">ゴールド</span> <span id="cRate">8</span>%）</span><span class="v" id="cP1">+ 792 pt</span></div>
+              <div class="ln"><span>ご来院ボーナス</span><span class="v" id="cP2">+ 100 pt</span></div>
+              <div class="ln" id="cP3Row"><span>早期ご来院ボーナス（45日以内）</span><span class="v" id="cP3">+ 100 pt</span></div>
+              <div class="ln tot" style="border-color:#86efac"><span>付与ポイント</span><span class="v" id="cPT">+ 992 pt</span></div>
+              <div class="memo" style="color:#166534">
+                登録後の保有ポイント：<b id="cAfter">2,232</b> pt　／　ご来院回数：<b>63</b>回<br>
+                <span id="cRankMsg">プレミアムまで あと37回</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;font-size:12.5px;color:var(--ink2);line-height:1.8">
+              登録すると、患者さまのミニアプリの表示が即座に更新されます。<br>
+              ランクが上がった場合は、その場でお祝いのメッセージとクーポンが自動で届きます。
+            </div>
+          </div>
+        </div>
+
+        <div class="opt-note">
+          <b>ここでは決済は行いません。</b>お支払いは、これまでどおり現金・お手持ちの決済端末でお願いする形です。8/7にお伝えしたとおり、アプリ内決済は別途お見積りの範囲になります。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;background:#fff">
+    <h4>この画面で見ていただきたいこと</h4>
+    <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+      <li><b>実際に触ってみてください。</b>50分／60分／90分を切り替えると、付与ポイントがその場で変わります。ランクごとの還元率が効いていることが分かるようにしています。</li>
+      <li><b>受付での操作は「番号を入れる → メニューを選ぶ → 登録」の3手です。</b>この手数で現場が回りそうかを見ていただきたいです。増やしたい項目（担当者、備考など）があればお知らせください。</li>
+      <li><b>「1pt＝1円で会計に使える」は仮置きです。</b>ポイントを会計に使えるようにするかどうか、まだ伺っていません。使わない運用にする場合はこの欄ごと消します。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ A4 ランク設定 ============ -->
+<section class="screen" id="a4">
+  <div class="screen-head">
+    <h2>管理画面④　ランク設定</h2>
+    <p>ランクの名前・条件・還元率・色を、院の側で変更できる画面です。<b>ここを書き換えて「ランクと特典」のタブに戻ると、お客様画面が変わります。</b></p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" data-goto="a1">顧客一覧</a>
+        <a href="#" data-goto="a3">来院登録</a>
+        <a href="#" data-goto="a6">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" class="on">ランク設定</a>
+        <a href="#" data-goto="a5">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h"><h3>ランク設定</h3><span class="sp"></span>
+          <button class="btn sm">＋ ランクを追加</button>
+          <button class="btn pri" data-goto="c3">保存して、お客様画面を確認する →</button>
+        </div>
+
+        <div class="panel">
+          <h4>ランクの条件と特典<span class="sub">数字を書き換えると、お客様画面に反映されます</span></h4>
+          <table class="tbl" style="min-width:660px">
+            <thead><tr>
+              <th style="width:40px"></th><th>ランク名</th><th class="num">条件（来院回数）</th><th class="num">還元率</th>
+              <th class="num">早期来院ボーナス</th><th>色</th>
+            </tr></thead>
+            <tbody id="rankEditRows"><!-- JSで描画 --></tbody>
+          </table>
+          <div style="font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.8">
+            ・「条件」は来院回数のほか、累計ポイント・累計金額でも設定できます。<br>
+            ・「早期来院ボーナス」＝前回のご来院から〇日以内に再来院された場合に、追加で付与するポイントです。
+          </div>
+        </div>
+
+        <div class="two" style="margin-top:18px">
+          <div class="panel">
+            <h4>自動ランクダウン</h4>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:12px"><input type="checkbox" checked> <b>自動ランクダウンを使う</b></label>
+            <div class="set-row" style="border:0;padding-top:0"><span class="nm">対象</span>
+              <span style="font-size:13px">最終来院から</span><input type="number" value="180"><span class="u">日 が経過した方</span>
+            </div>
+            <div class="set-row"><span class="nm">下げ幅</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px"><option selected>1つ下のランクへ</option><option>一般に戻す</option></select>
+            </div>
+            <div class="set-row"><span class="nm">事前の予告</span>
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="checkbox" checked>ランクダウンの</label>
+              <input type="number" value="30"><span class="u">日前にLINEでお知らせ</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:8px">※「ランク固定」にしている方は対象外です。</div>
+          </div>
+
+          <div class="panel">
+            <h4>ランクアップ時の動作</h4>
+            <div class="set-row" style="border:0;padding-top:0">
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" checked><b>お祝いメッセージをLINEで送る</b></label>
+            </div>
+            <div class="set-row">
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" checked><b>お祝いクーポンを配る</b></label>
+            </div>
+            <div class="set-row"><span class="nm">クーポン</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px"><option selected>1,000円OFF（1回かぎり）</option><option>500円OFF（1回かぎり）</option><option>10%OFF</option></select>
+            </div>
+            <div class="set-row">
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" checked><b>ボーナスポイントを付ける</b></label>
+              <input type="number" value="500"><span class="u">pt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;background:#fff">
+    <h4>この画面で見ていただきたいこと</h4>
+    <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+      <li><b>数字を書き換えて、上の「保存して、お客様画面を確認する →」を押してみてください。</b>患者さま側の一覧がその場で変わります。<b>運用開始後もご自身で変更できる</b>ことをお見せしたい部分です。</li>
+      <li><b>ランクダウンは「最終来院から180日」で仮置きしています。</b>ここはまだ伺っていません。院の通院サイクルに合う日数をお決めください。使わない設定にもできます。</li>
+      <li><b>ランクアップ時のお祝い（メッセージ・クーポン・ボーナス500pt）も、こちらで仮に置いた案です。</b>やる／やらないを含めてご判断ください。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ A5 ポイント設定 ============ -->
+<section class="screen" id="a5">
+  <div class="screen-head">
+    <h2>管理画面⑤　ポイント設定</h2>
+    <p>ポイントの付け方・有効期限・お知らせのタイミングを決める画面です。</p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" data-goto="a1">顧客一覧</a>
+        <a href="#" data-goto="a3">来院登録</a>
+        <a href="#" data-goto="a6">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" data-goto="a4">ランク設定</a>
+        <a href="#" class="on">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h"><h3>ポイント設定</h3><span class="sp"></span><button class="btn pri">保存する</button></div>
+
+        <div class="two">
+          <div class="panel">
+            <h4>付け方<span class="sub">8/7に「併用できます」とお答えした部分です</span></h4>
+            <div style="font-size:13px;margin-bottom:6px;color:var(--ink2)">下の2つは、片方だけでも両方でも使えます。</div>
+            <div class="set-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>ご来院1回につき</b></label>
+              <input type="number" value="100"><span class="u">pt</span>
+            </div>
+            <div class="set-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>お支払い金額の</b></label>
+              <span style="font-size:13px">ランクごとの還元率</span>
+              <button class="btn sm" data-goto="a4">ランク設定で変更</button>
+            </div>
+            <div class="set-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>お誕生月に</b></label>
+              <input type="number" value="300"><span class="u">pt を</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px"><option selected>誕生月の1日に自動付与</option><option>誕生日の当日に自動付与</option></select>
+            </div>
+            <div class="set-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>早期ご来院ボーナス</b></label>
+              <span style="font-size:13px">日数とptは</span>
+              <button class="btn sm" data-goto="a4">ランク設定で変更</button>
+            </div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.8">
+              端数は<select style="font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--bd);border-radius:5px"><option selected>切り捨て</option><option>四捨五入</option><option>切り上げ</option></select>で計算します。
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>有効期限とお知らせ</h4>
+            <div class="set-row" style="border:0;padding-top:0">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>有効期限を設ける</b></label>
+            </div>
+            <div class="set-row"><span class="nm">期限</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px">
+                <option selected>付与した日から</option><option>最終来院日から</option>
+              </select>
+              <input type="number" value="365"><span class="u">日</span>
+            </div>
+            <div class="set-row"><span class="nm">失効の予告</span>
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="checkbox" checked>失効の</label>
+              <input type="number" value="30"><span class="u">日前にLINEでお知らせ</span>
+            </div>
+            <div class="set-row"><span class="nm">2回目の予告</span>
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="checkbox" checked>失効の</label>
+              <input type="number" value="7"><span class="u">日前にもお知らせ</span>
+            </div>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid #eef1f4">
+              <h4 style="border:0;padding:0;margin:0 0 8px">お会計での利用</h4>
+              <div class="set-row" style="border:0;padding-top:0">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" checked><b>ポイントをお会計に使えるようにする</b></label>
+              </div>
+              <div class="set-row"><span class="nm">レート</span><span style="font-size:13px">1pt ＝</span><input type="number" value="1"><span class="u">円</span></div>
+              <div class="set-row"><span class="nm">最低利用</span><input type="number" value="100"><span class="u">pt から利用可</span></div>
+              <div style="font-size:12px;color:var(--warn);margin-top:8px">※ この枠の設定は、まだ伺っていないためこちらで仮に置いたものです。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;background:#fff">
+    <h4>この画面で見ていただきたいこと</h4>
+    <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+      <li><b>「来院1回につき100pt」は仮の数字です。</b>8/14の草案では還元率だけ伺っていて、来院ポイントの数字はまだです。0にして還元率だけで運用することもできます。</li>
+      <li><b>有効期限の「365日」も仮置きです。</b>期限を設けない運用にもできます。ただし、期限があるほうがご来院のきっかけを作りやすいので、設ける前提で組んでいます。</li>
+      <li><b>お知らせは30日前と7日前の2回にしています。</b>回数と日数は自由に変えられます。多すぎるとブロックにつながるため、2回を上限とすることをおすすめしています。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ A6 LINE配信 ============ -->
+<section class="screen" id="a6">
+  <div class="screen-head">
+    <h2>管理画面⑥　LINE配信</h2>
+    <p>条件を選ぶと、対象の人数がその場で出ます。<b>ここも実際に動きます。条件を切り替えてみてください。</b></p>
+  </div>
+  <div class="admin">
+    <div class="adm-top"><span class="lg">さくら整体院（サンプル）　管理画面</span><span class="me">受付スタッフ／ログイン中</span></div>
+    <div class="adm-body">
+      <nav class="adm-side">
+        <div class="grp">日々の業務</div>
+        <a href="#" data-goto="a1">顧客一覧</a>
+        <a href="#" data-goto="a3">来院登録</a>
+        <a href="#" class="on">LINE配信</a>
+        <div class="grp">設定</div>
+        <a href="#" data-goto="a4">ランク設定</a>
+        <a href="#" data-goto="a5">ポイント設定</a>
+        <a href="#">クーポン管理</a>
+        <a href="#">スタッフ管理</a>
+      </nav>
+      <div class="adm-main">
+        <div class="adm-h"><h3>LINE配信</h3><span class="sp"></span><button class="btn">配信履歴</button></div>
+
+        <div class="two">
+          <div class="panel">
+            <h4>1. 送る相手を決める</h4>
+            <div style="font-size:12.5px;color:var(--ink2);margin-bottom:10px">8/7にお答えした5つの条件です。組み合わせもできます。</div>
+            <div id="condPick" style="display:flex;flex-direction:column;gap:9px">
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="radio" name="cond" value="rank" checked> ランクで選ぶ
+                <select id="condRank" style="font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--bd);border-radius:6px">
+                  <option value="gold" selected>ゴールド以上</option><option value="premium">プレミアム以上</option><option value="vip">VIPのみ</option><option value="bronze">ブロンズ以上</option>
+                </select>
+              </label>
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="radio" name="cond" value="birth"> 今月がお誕生月の方</label>
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="radio" name="cond" value="away"> ご来院が
+                <input type="number" id="condDays" value="60" style="font:inherit;font-size:13px;width:64px;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;text-align:right"> 日以上あいている方
+              </label>
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="radio" name="cond" value="expire"> ポイントの失効が近い方（30日以内）</label>
+              <label style="font-size:13.5px;display:flex;align-items:center;gap:8px"><input type="radio" name="cond" value="pick"> 特定の会員だけを選ぶ（一覧から指定）</label>
+            </div>
+
+            <div class="target-box">
+              <div class="d">この条件に当てはまる方</div>
+              <div class="n" id="targetN">64<small> 名</small></div>
+              <div class="d" id="targetD">全248名のうち／ゴールド・プレミアム・VIP</div>
+            </div>
+            <div style="font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.8">
+              LINE公式アカウントの管理画面にある「絞り込み配信は100名以上から」という制限は受けません。<br>
+              対象が数名でも配信できます（8/11にご案内した点です）。
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>2. 内容を決める</h4>
+            <div class="fld">
+              <label style="font-size:12px">メッセージ本文</label>
+              <textarea class="inp" id="msgBody" rows="6" style="resize:vertical;line-height:1.8">{{お名前}}さま
+
+いつもありがとうございます。
+ゴールド会員のみなさまへ、今月のご案内です。
+ご予約はこちらから承っております。</textarea>
+              <div class="hint">{{お名前}} {{ランク}} {{保有ポイント}} {{来院回数}} を差し込めます。</div>
+            </div>
+            <div class="set-row" style="border:0">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;flex:0 0 auto"><input type="checkbox" id="cpOn" checked><b>クーポンを付ける</b></label>
+              <select id="cpSel" style="font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--bd);border-radius:6px">
+                <option selected>500円OFF（今月末まで）</option><option>1,000円OFF（1回かぎり）</option><option>10%OFF</option>
+              </select>
+            </div>
+            <div class="set-row">
+              <span class="nm">送信</span>
+              <select style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px"><option>すぐに送る</option><option selected>日時を指定して送る</option><option>毎月1日に自動で送る</option></select>
+            </div>
+
+            <div class="preview-msg" id="msgPrev"><span class="tag">LINEでの見え方</span></div>
+            <button class="btn pri" style="margin-top:14px;padding:11px 26px;font-size:14px">この内容で予約する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;background:#fff">
+    <h4>この画面で見ていただきたいこと</h4>
+    <ul style="margin:0;padding-left:1.15em;font-size:13.5px;color:var(--ink2);line-height:1.8">
+      <li><b>条件を切り替えると、対象人数と右側のプレビューがその場で変わります。</b>「送る前に、何人に届くかが分かる」ことをお見せしたい部分です。人数が読めると、ライトプランの配信数の見通しも立てやすくなります。</li>
+      <li><b>「毎月1日に自動で送る」を入れています。</b>誕生月の方へのご案内は、一度作れば毎月自動で回せます。毎月の手作業は不要です。</li>
+      <li><b>本文の書き方（敬称・言い回し）は、院で普段お使いのものに合わせます。</b>ここは仮の文面です。普段の配信文を1〜2本お見せいただければ、それに寄せます。</li>
+    </ul>
+  </div>
+</section>
+
+  <div class="foot">
+    会員ランク＆ポイント ミニアプリ／画面サンプル　制作：タク（Taku）<br>
+    この資料に表示している院名・氏名・電話番号・会員番号・数値は、すべて説明のために作った架空のものです。実在の個人・団体とは関係ありません。<br>
+    画面の見た目・文言・数値は、ご確認いただいた内容をもとにこれから調整していきます。
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- タブ切り替え ---------- */
+  var tabs = document.getElementById('tabs');
+  function show(id){
+    var btns = tabs.querySelectorAll('button');
+    for (var i=0;i<btns.length;i++){
+      btns[i].setAttribute('aria-selected', btns[i].getAttribute('data-s')===id ? 'true':'false');
+    }
+    var scr = document.querySelectorAll('.screen');
+    for (var j=0;j<scr.length;j++){ scr[j].classList.toggle('on', scr[j].id===id); }
+    window.scrollTo(0,0);
+  }
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-s]');
+    if (b) show(b.getAttribute('data-s'));
+  });
+  document.addEventListener('click', function(e){
+    var g = e.target.closest('[data-goto]');
+    if (g){ e.preventDefault(); show(g.getAttribute('data-goto')); }
+  });
+
+  /* ---------- ランク定義（ここが唯一の元データ） ---------- */
+  var RANKS = [
+    { key:'regular',  name:'一般',        visits:0,   rate:1,  bDays:0,  bPt:0,   color:'#9aa4ae', tentative:true  },
+    { key:'bronze',   name:'ブロンズ',    visits:10,  rate:3,  bDays:60, bPt:50,  color:'#a97142', tentative:false },
+    { key:'silver',   name:'シルバー',    visits:25,  rate:5,  bDays:60, bPt:80,  color:'#8e9aa4', tentative:false },
+    { key:'gold',     name:'ゴールド',    visits:50,  rate:8,  bDays:45, bPt:100, color:'#c99a2e', tentative:false },
+    { key:'premium',  name:'プレミアム',  visits:100, rate:10, bDays:45, bPt:150, color:'#7c5cbf', tentative:false },
+    { key:'vip',      name:'VIP',         visits:150, rate:12, bDays:30, bPt:200, color:'#c0392b', tentative:true  }
+  ];
+  var CUR = 'gold';        // サンプル会員のランク
+  var CUR_VISITS = 62;
+
+  /* ---------- ランク設定（管理画面）の行を描画 ---------- */
+  var editRows = document.getElementById('rankEditRows');
+  function drawEdit(){
+    var html = '';
+    for (var i=0;i<RANKS.length;i++){
+      var r = RANKS[i];
+      html += '<tr data-i="'+i+'">'
+        + '<td style="color:#8b959f;font-size:11px">'+(i+1)+'</td>'
+        + '<td><input type="text" class="r-name" value="'+r.name+'" style="font:inherit;font-size:13px;width:110px;padding:5px 8px;border:1px solid #dfe4e9;border-radius:6px"></td>'
+        + '<td class="num">'+(i===0
+            ? '<span style="color:#8b959f;font-size:12px">0回（初期）</span>'
+            : '<input type="number" class="r-visits" value="'+r.visits+'" style="font:inherit;font-size:13px;width:66px;padding:5px 8px;border:1px solid #dfe4e9;border-radius:6px;text-align:right"> 回〜')
+        + '</td>'
+        + '<td class="num"><input type="number" class="r-rate" value="'+r.rate+'" style="font:inherit;font-size:13px;width:56px;padding:5px 8px;border:1px solid #dfe4e9;border-radius:6px;text-align:right"> %'
+          + (r.tentative ? '<div style="font-size:10px;color:#b45309;line-height:1.4;margin-top:2px">要ご確認</div>' : '')
+        + '</td>'
+        + '<td class="num">'+(i===0
+            ? '<span style="color:#8b959f;font-size:12px">なし</span>'
+            : '<input type="number" class="r-bdays" value="'+r.bDays+'" style="font:inherit;font-size:13px;width:52px;padding:5px 8px;border:1px solid #dfe4e9;border-radius:6px;text-align:right"> 日以内 '
+              + '<input type="number" class="r-bpt" value="'+r.bPt+'" style="font:inherit;font-size:13px;width:56px;padding:5px 8px;border:1px solid #dfe4e9;border-radius:6px;text-align:right"> pt')
+        + '</td>'
+        + '<td><span class="sw" style="background:'+r.color+'"></span></td>'
+        + '</tr>';
+    }
+    editRows.innerHTML = html;
+  }
+
+  function readEdit(){
+    var trs = editRows.querySelectorAll('tr');
+    for (var i=0;i<trs.length;i++){
+      var tr = trs[i], k = parseInt(tr.getAttribute('data-i'),10), r = RANKS[k];
+      var n = tr.querySelector('.r-name'), v = tr.querySelector('.r-visits'),
+          rt = tr.querySelector('.r-rate'), bd = tr.querySelector('.r-bdays'), bp = tr.querySelector('.r-bpt');
+      if (n && n.value.trim()) r.name = n.value.trim();
+      if (v) r.visits = Math.max(0, parseInt(v.value,10) || 0);
+      if (rt) r.rate = Math.max(0, parseFloat(rt.value) || 0);
+      if (bd) r.bDays = Math.max(0, parseInt(bd.value,10) || 0);
+      if (bp) r.bPt = Math.max(0, parseInt(bp.value,10) || 0);
+    }
+  }
+  if (editRows){
+    drawEdit();
+    editRows.addEventListener('input', function(){ readEdit(); drawCust(); drawCalc(); });
+  }
+
+  /* ---------- お客様画面：ランク一覧 ---------- */
+  var custList = document.getElementById('custRankList');
+  function drawCust(){
+    if (!custList) return;
+    var html = '';
+    for (var i=0;i<RANKS.length;i++){
+      var r = RANKS[i];
+      var isCur = (r.key===CUR);
+      html += '<div class="rank-item'+(isCur?' cur':'')+'" style="--c:'+r.color+'">'
+        + (isCur ? '<span class="cur-tag">現在のランク</span>' : '')
+        + '<span class="nm" style="color:'+r.color+'">'+esc(r.name)+'</span>'
+        + '<span class="cd">'+(i===0 ? 'ご登録いただいた方' : 'ご来院 '+r.visits+'回〜')
+          + (r.bPt>0 ? '<br><span style="color:#8b959f">前回から'+r.bDays+'日以内のご来院で +'+r.bPt+'pt</span>' : '')
+        + '</span>'
+        + '<span class="rt">ポイント還元<b>'+fmtRate(r.rate)+'%</b></span>'
+        + '</div>';
+    }
+    custList.innerHTML = html;
+  }
+  function fmtRate(x){ return (Math.round(x*10)/10).toString(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  drawCust();
+
+  /* ---------- 来院登録：その場で計算 ---------- */
+  var menuPick = document.getElementById('menuPick');
+  var usePt = document.getElementById('usePt');
+  var HOLD = 1240, VISIT_BONUS = 100, EARLY_OK = true;
+
+  function rankOf(key){ for (var i=0;i<RANKS.length;i++){ if (RANKS[i].key===key) return RANKS[i]; } return RANKS[0]; }
+  function yen(n){ return n.toLocaleString('ja-JP') + ' 円'; }
+
+  function drawCalc(){
+    if (!menuPick) return;
+    var sel = menuPick.querySelector('input[name=menu]:checked');
+    if (!sel) return;
+    var price = parseInt(sel.value,10);
+    var label = sel.parentNode.textContent.trim().split(/\s+/)[0];
+    var use = Math.max(0, Math.min(HOLD, parseInt(usePt.value,10) || 0));
+    if (String(use) !== usePt.value && document.activeElement !== usePt) usePt.value = use;
+
+    var r = rankOf(CUR);
+    var pay = price - use;
+    var p1 = Math.floor(price * r.rate / 100);
+    var p2 = VISIT_BONUS;
+    var p3 = (EARLY_OK && r.bPt > 0) ? r.bPt : 0;
+    var pt = p1 + p2 + p3;
+
+    set('cMenu', label);
+    set('cPrice', yen(price));
+    set('cUse', '− ' + yen(use));
+    set('cPay', yen(pay));
+    set('cRate', fmtRate(r.rate));
+    set('cP1', '+ ' + p1.toLocaleString('ja-JP') + ' pt');
+    set('cP2', '+ ' + p2.toLocaleString('ja-JP') + ' pt');
+    set('cP3', '+ ' + p3.toLocaleString('ja-JP') + ' pt');
+    set('cPT', '+ ' + pt.toLocaleString('ja-JP') + ' pt');
+    set('cAfter', (HOLD - use + pt).toLocaleString('ja-JP'));
+
+    var row = document.getElementById('cP3Row');
+    if (row) row.style.display = p3 > 0 ? '' : 'none';
+
+    set('cRateLbl', r.name);
+
+    var nx = null;
+    for (var i=0;i<RANKS.length;i++){ if (RANKS[i].visits > CUR_VISITS){ nx = RANKS[i]; break; } }
+    set('cRankMsg', nx ? (nx.name + 'まで あと' + (nx.visits - CUR_VISITS - 1) + '回') : '最上位のランクです');
+  }
+  function set(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; }
+  if (menuPick){
+    menuPick.addEventListener('change', drawCalc);
+    usePt.addEventListener('input', drawCalc);
+    drawCalc();
+  }
+
+  /* ---------- LINE配信：対象人数とプレビュー ---------- */
+  var condPick = document.getElementById('condPick');
+  var TOTAL = 248;
+  var COUNTS = { bronze:214, silver:151, gold:98, premium:41, vip:12 };
+
+  function updCond(){
+    if (!condPick) return;
+    var sel = condPick.querySelector('input[name=cond]:checked');
+    if (!sel) return;
+    var v = sel.value, n = 0, d = '';
+
+    if (v === 'rank'){
+      var rk = document.getElementById('condRank').value;
+      n = COUNTS[rk] || 0;
+      d = { bronze:'ブロンズ以上のすべての方', silver:'シルバー以上', gold:'ゴールド・プレミアム・VIP',
+            premium:'プレミアム・VIP', vip:'VIPのみ' }[rk];
+    } else if (v === 'birth'){
+      n = 19; d = '8月がお誕生月の方';
+    } else if (v === 'away'){
+      var days = parseInt(document.getElementById('condDays').value,10) || 0;
+      n = days >= 180 ? 12 : days >= 120 ? 23 : days >= 90 ? 38 : days >= 60 ? 57 : days >= 30 ? 112 : 231;
+      d = 'ご来院が ' + days + ' 日以上あいている方';
+    } else if (v === 'expire'){
+      n = 34; d = '30日以内にポイントが失効する方';
+    } else {
+      n = 0; d = '一覧から個別に選んでください';
+    }
+    set('targetN', n.toLocaleString('ja-JP'));
+    var tn = document.getElementById('targetN');
+    if (tn) tn.innerHTML = n.toLocaleString('ja-JP') + '<small> 名</small>';
+    set('targetD', '全' + TOTAL + '名のうち／' + d);
+    drawPrev();
+  }
+
+  var msgBody = document.getElementById('msgBody');
+  function drawPrev(){
+    var box = document.getElementById('msgPrev');
+    if (!box || !msgBody) return;
+    var t = msgBody.value
+      .replace(/\{\{お名前\}\}/g, 'サンプル 花子')
+      .replace(/\{\{ランク\}\}/g, 'ゴールド')
+      .replace(/\{\{保有ポイント\}\}/g, '1,240')
+      .replace(/\{\{来院回数\}\}/g, '62');
+    var cp = document.getElementById('cpOn');
+    var cpv = document.getElementById('cpSel');
+    var add = (cp && cp.checked && cpv) ? '\n\n───────────\n［クーポン］' + cpv.options[cpv.selectedIndex].text : '';
+    box.textContent = t + add;
+    var tag = document.createElement('span');
+    tag.className = 'tag'; tag.textContent = 'LINEでの見え方';
+    box.insertBefore(tag, box.firstChild);
+  }
+  if (condPick){
+    condPick.addEventListener('change', updCond);
+    condPick.addEventListener('input', updCond);
+    if (msgBody) msgBody.addEventListener('input', drawPrev);
+    var cpOn = document.getElementById('cpOn'), cpSel = document.getElementById('cpSel');
+    if (cpOn) cpOn.addEventListener('change', drawPrev);
+    if (cpSel) cpSel.addEventListener('change', drawPrev);
+    updCond();
+  }
+})();
+</script>
+</body>
+</html>
